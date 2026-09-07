@@ -52,5 +52,46 @@ use mysqltirtha;
 -- Subqueries 
 -- select * from users where salary>(select avg(salary) from users);
 -- select * from users where referred_id in (select id from users where salary>(select avg(salary) from users));
-select name, salary , (select avg(salary) from users ) as avg_salary from users;
+-- select name, salary , (select avg(salary) from users ) as avg_salary from users;
 -- select * from users;
+
+-- group by and having and rollup 
+-- select gender , avg(salary) from users group by gender;
+-- select gender , avg(salary) from users group by gender having avg(salary) >60000;
+-- select gender , avg(salary) as 'avg_salary' , count(*) as 'count' from users where id<20 group by gender with rollup having avg(salary) <600000;
+
+-- store Prosedure
+DELIMITER $$
+
+-- CREATE PROCEDURE insert_user(
+--     IN p_name VARCHAR(100),
+--     IN p_email VARCHAR(100),
+--     IN p_dob DATE,
+--     IN p_gender ENUM('male','female','other'),
+--     IN p_salary DECIMAL(10,2),
+--     IN p_referred_id INT
+-- )
+-- BEGIN
+
+--     INSERT INTO users
+--     (name, email, dob, gender, salary, referred_id)
+--     VALUES
+--     (p_name, p_email, p_dob, p_gender, p_salary, p_referred_id);
+
+-- END $$
+
+-- DELIMITER ;
+-- CALL insert_user(
+--     'Suman',
+--     'suman@gmail.com',
+--     '2004-05-10',
+--     'male',
+--     62000,
+--     2
+-- );
+-- select * from users;
+-- SHOW PROCEDURE STATUS
+-- WHERE Db = 'mysqltirtha';
+-- SHOW CREATE PROCEDURE insert_user; -- Procedure-এর definition দেখতে
+-- DROP PROCEDURE IF EXISTS insert_user;
+

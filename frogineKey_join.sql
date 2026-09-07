@@ -31,8 +31,13 @@ use mysqltirtha;
 -- Self join
 -- update users set referred_id=1 where id in(4,9,11);
 
-select 
-a.id,
-a.name as user_name,
-b.name as referByname
-from users a left join users b on a.referred_id=b.id;
+-- select 
+-- a.id,
+-- a.name as user_name,
+-- b.name as referByname
+-- from users a left join users b on a.referred_id=b.id;
+
+
+-- leetcode 1495
+select distinct b.title from Content b inner join TVProgram a on a.content_id=b.content_id where b.Kids_content='Y' and b.content_type='Movies' and a.program_date
+between '2020-05-31' and '2020-06-30';
